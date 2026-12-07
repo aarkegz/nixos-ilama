@@ -2,7 +2,9 @@
   "nodes": {
     "home-manager": {
       "inputs": {
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": [
+          "nixpkgs"
+        ]
       },
       "locked": {
         "lastModified": 1796531802,
@@ -17,19 +19,6 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796345782,
-        "narHash": "sha256-5RCZlbjoK8oUQgaTdc1FZdjNvvrT9RgpVYkoboAKxk8=",
-        "rev": "a9fa3df918792cfe4c63b20626d8ce511b9328b5",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixpkgs/26.11/nixpkgs-26.11pre1130556.a9fa3df91879/nixexprs.tar.zst"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixpkgs-26.11/nixexprs.tar.zst"
-      }
-    },
-    "nixpkgs_2": {
-      "locked": {
         "lastModified": 315532800,
         "narHash": "sha256-kTFKIqEYYC5XSV9vsMic8DpG/0cu+c0KPrglSt/AA0E=",
         "type": "tarball",
@@ -43,7 +32,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs_2"
+        "nixpkgs": "nixpkgs"
       }
     }
   },

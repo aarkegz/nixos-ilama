@@ -3,7 +3,10 @@
 
   inputs = {
     nixpkgs.url = "https://mirrors.ustc.edu.cn/nix-channels/nixos-26.11/nixexprs.tar.zst";
-    home-manager.url = "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
+    home-manager = {
+      url = "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, ... } @ inputs: {
