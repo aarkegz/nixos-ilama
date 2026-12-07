@@ -25,7 +25,7 @@
     gid = 1000;
   };
 
-  home-manager.users.aarkegz = { pkgs, ... }: {
+  home-manager.users.aarkegz = { pkgs, config, ... }: {
     home.stateVersion = "26.11";
 
     programs.zsh = {
@@ -87,6 +87,25 @@
         };
 
         core.autocrlf = "input";
+      };
+    };
+
+    # XDG overrides.
+    xdg = {
+      userDirs = let
+        homeDir = config.home.homeDirectory;
+      in {
+        enable = true;
+        createDirectories = true;
+
+        desktop = "${homeDir}/Desktop";
+        documents = "${homeDir}/Documents";
+        download = "${homeDir}/Downloads";
+        music = "${homeDir}/Music";
+        pictures = "${homeDir}/Pictures";
+        videos = "${homeDir}/Videos";
+        templates = "${homeDir}/Templates";
+        publicShare = "${homeDir}/Public";
       };
     };
   };
