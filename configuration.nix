@@ -134,6 +134,9 @@
 
     # Modern commandline tools.
     fd fzf jq ripgrep yazi btop
+
+    # Wayland clipboard
+    wl-clipboard
   ];
 
   # Fonts
