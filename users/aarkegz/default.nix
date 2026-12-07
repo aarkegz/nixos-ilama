@@ -1,11 +1,15 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, ... }:
 
 {
   users.users.aarkegz = {
     isNormalUser = true;
     uid = 1000;
     description = "aarkegz";
-    extraGroups = [ "networkmanager" "wheel" "users" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "users"
+    ];
     group = "aarkegz";
 
     shell = pkgs.zsh;
@@ -50,8 +54,8 @@
       shellAliases = {
         ls = "ls --color=auto";
         ll = "ls --color=auto -lFh";
-      	lla = "ls --color=auto -lFha";
-      	update = "sudo nixos-rebuild switch";
+        lla = "ls --color=auto -lFha";
+        update = "sudo nixos-rebuild switch";
         list = "sudo nixos-rebuild list-generations";
         gc = "sudo nix-collect-garbage -d";
       };
@@ -77,7 +81,7 @@
       extraConfig = ''
         # True color support (Tc)
         set -as terminal-features ",xterm-256color:RGB"
-    
+
         # Ensure clipboard works across different environments
         set -s set-clipboard on
 
@@ -133,23 +137,30 @@
       };
     };
 
+    programs.vscode = builtins.import ./vscode.nix {
+      pkgs = pkgs;
+      marketplace = pkgs.nix-vscode-extensions.vscode-marketplace;
+    };
+
     # XDG overrides.
     xdg = {
-      userDirs = let
-        homeDir = config.home.homeDirectory;
-      in {
-        enable = true;
-        createDirectories = true;
+      userDirs =
+        let
+          homeDir = config.home.homeDirectory;
+        in
+        {
+          enable = true;
+          createDirectories = true;
 
-        desktop = "${homeDir}/Desktop";
-        documents = "${homeDir}/Documents";
-        download = "${homeDir}/Downloads";
-        music = "${homeDir}/Music";
-        pictures = "${homeDir}/Pictures";
-        videos = "${homeDir}/Videos";
-        templates = "${homeDir}/Templates";
-        publicShare = "${homeDir}/Public";
-      };
+          desktop = "${homeDir}/Desktop";
+          documents = "${homeDir}/Documents";
+          download = "${homeDir}/Downloads";
+          music = "${homeDir}/Music";
+          pictures = "${homeDir}/Pictures";
+          videos = "${homeDir}/Videos";
+          templates = "${homeDir}/Templates";
+          publicShare = "${homeDir}/Public";
+        };
 
       # Google Chrome in English
       desktopEntries.google-chrome-english = {
@@ -177,4 +188,3 @@
     };
   };
 }
-

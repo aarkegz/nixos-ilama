@@ -2,27 +2,35 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
 
-      # Software list.
-      ./softwares.nix
+    # Software list.
+    ./softwares.nix
 
-      # Nix home manager.
-      inputs.home-manager.nixosModules.default
+    # Nix home manager.
+    inputs.home-manager.nixosModules.default
 
-      # User definitions.
-      ./users
-    ];
+    # User definitions.
+    ./users
+  ];
 
   # Use USTC mirror.
   nix.settings = {
     substituters = [ "https://mirrors.ustc.edu.cn/nix-channels/store" ];
-    experimental-features = [ "nix-command" "flakes" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
   };
 
   # Use the systemd-boot EFI boot loader.
@@ -80,7 +88,8 @@
       waylandFrontend = true;
 
       addons = with pkgs; [
-        fcitx5-rime fcitx5-gtk
+        fcitx5-rime
+        fcitx5-gtk
       ];
     };
   };
@@ -120,20 +129,36 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  nixpkgs.overlays = [
+    # We use overlays to install vscode extensions, otherwise it may be blocked
+    # by unfree extensions.
+    inputs.nix-vscode-extensions.overlays.default
+  ];
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     # Basic commandline tools.
-    curl git htop neovim wget
+    curl
+    git
+    htop
+    neovim
+    wget
 
     # Device utilities.
-    pciutils usbutils
+    pciutils
+    usbutils
 
     # S.M.A.R.T. monitor.
     smartmontools
 
     # Modern commandline tools.
-    fd fzf jq ripgrep yazi btop
+    fd
+    fzf
+    jq
+    ripgrep
+    yazi
+    btop
 
     # Wayland clipboard
     wl-clipboard
