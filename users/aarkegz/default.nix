@@ -13,8 +13,11 @@
       kdePackages.kate
       vscode
 
-      # Let rustup handles rust toolchains
+      # Let rustup handle rust toolchains.
       rustup
+
+      # Chrome handles sync (include plugins) by itself.
+      google-chrome
     ];
 
     openssh.authorizedKeys.keys = [
