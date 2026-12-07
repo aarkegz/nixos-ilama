@@ -90,6 +90,36 @@
       };
     };
 
+    programs.plasma.enable = true;
+
+    programs.konsole = {
+      enable = true;
+
+      defaultProfile = "Maple";
+
+      profiles.Maple = {
+        colorScheme = "Breeze";
+
+        font = {
+          name = "Maple Mono Normal NF CN";
+          size = 10;
+        };
+
+        command = "${pkgs.zsh}/bin/zsh";
+      };
+
+      profiles.MapleLarger = {
+        colorScheme = "Breeze";
+
+        font = {
+          name = "Maple Mono Normal NF CN";
+          size = 11;
+        };
+
+        command = "${pkgs.zsh}/bin/zsh";
+      };
+    };
+
     # XDG overrides.
     xdg = {
       userDirs = let

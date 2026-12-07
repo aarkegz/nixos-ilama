@@ -148,6 +148,18 @@
     wheelNeedsPassword = false;
   };
 
+  # Home Manager and Plasma Manager.
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+
+    backupFileExtension = "hm-backup";
+
+    sharedModules = [
+      inputs.plasma-manager.homeModules.plasma-manager
+    ];
+  };
+
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
