@@ -67,6 +67,20 @@
     LC_TIME = "zh_CN.UTF-8";
   };
 
+  # Set up IME.
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+
+    fcitx5 = {
+      waylandFrontend = true;
+
+      addons = with pkgs; [
+        fcitx5-rime fcitx5-gtk
+      ];
+    };
+  };
+
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
   services.xserver.enable = true;
