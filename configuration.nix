@@ -122,6 +122,9 @@
     # Basic commandline tools.
     curl git htop neovim wget
 
+    # Device utilities.
+    pciutils usbutils
+
     # S.M.A.R.T. monitor.
     smartmontools
 
