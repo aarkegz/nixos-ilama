@@ -37,8 +37,15 @@
     programs.zsh = {
       enable = true;
       enableCompletion = true;
-      autosuggestion.enable = true;
-      syntaxHighlighting.enable = true;
+
+      antidote = {
+        enable = true;
+
+        plugins = [
+          "zdharma-continuum/fast-syntax-highlighting"
+          "zsh-users/zsh-autosuggestions"
+        ];
+      };
 
       shellAliases = {
         ls = "ls --color=auto";
