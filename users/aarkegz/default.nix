@@ -12,6 +12,9 @@
     packages = with pkgs; [
       kdePackages.kate
       vscode
+
+      # Let rustup handles rust toolchains
+      rustup
     ];
 
     openssh.authorizedKeys.keys = [
