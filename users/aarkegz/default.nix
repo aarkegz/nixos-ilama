@@ -1,0 +1,94 @@
+{ config, pkgs, lib, ... }:
+
+{
+  users.users.aarkegz = {
+    isNormalUser = true;
+    uid = 1000;
+    description = "aarkegz";
+    extraGroups = [ "networkmanager" "wheel" "users" ];
+    group = "aarkegz";
+
+    shell = pkgs.zsh;
+    packages = with pkgs; [
+      kdePackages.kate
+      vscode
+    ];
+
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILn2GYZbSZ+s2mftB/dkZmCnol52QyTPiJPpPdD3FxeD aarkegz+apfel@gmail.com"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGTv2xImfyQjWa4gYRXNkQrK8frfS46aFMzxemTmAgLC aarkegz+mandarine@gmail.com"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB8HKBLdpzQjX5hFDMxZ0yiJdBENaV5itwrSuhWg+9kN aarkegz+himbeere@gmail.com"
+    ];
+  };
+
+  users.groups.aarkegz = {
+    gid = 1000;
+  };
+
+  home-manager.users.aarkegz = { pkgs, ... }: {
+    home.stateVersion = "26.11";
+
+    programs.zsh = {
+      enable = true;
+      enableCompletion = true;
+      autosuggestion.enable = true;
+      syntaxHighlighting.enable = true;
+
+      shellAliases = {
+        ls = "ls --color=auto";
+        ll = "ls --color=auto -lFh";
+      	lla = "ls --color=auto -lFha";
+      	update = "sudo nixos-rebuild switch";
+        list = "sudo nixos-rebuild list-generations";
+        gc = "sudo nix-collect-garbage -d";
+      };
+
+      initContent = ''export PS1="[%n@%m %1~]%(#.#.$) "; setopt prompt_sp'';
+    };
+
+    programs.neovim = {
+      enable = true;
+
+      plugins = with pkgs.vimPlugins; [
+        lazy-nvim
+      ];
+
+      initLua = builtins.readFile ./neovim.lua;
+    };
+
+    programs.tmux = {
+      enable = true;
+
+      mouse = true;
+      terminal = "screen-256color";
+      extraConfig = ''
+        # True color support (Tc)
+        set -as terminal-features ",xterm-256color:RGB"
+    
+        # Ensure clipboard works across different environments
+        set -s set-clipboard on
+
+        # Handle OSC 52 pastes
+        set -ag terminal-overrides ",xterm-256color:Ms=\\E]52;c;%p2%s\\7"
+      '';
+    };
+
+    programs.fastfetch.enable = true;
+
+    programs.git = {
+      enable = true;
+
+      settings = {
+        init.defaultBranch = "main";
+
+        user = {
+          name = "aarkegz";
+          email = "aarkegz@gmail.com";
+        };
+
+        core.autocrlf = "input";
+      };
+    };
+  };
+}
+

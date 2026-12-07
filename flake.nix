@@ -1,0 +1,16 @@
+{
+  description = "NixOS configuration for personal computer Ilama by aarkegz";
+
+  inputs = {
+    nixpkgs.url = "https://mirrors.ustc.edu.cn/nix-channels/nixos-26.11/nixexprs.tar.zst";
+    home-manager.url = "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
+  };
+
+  outputs = { self, nixpkgs, ... } @ inputs: {
+    nixosConfigurations.ilama = nixpkgs.lib.nixosSystem {
+      specialArgs = { inherit inputs; };
+      modules = [ ./configuration.nix ];
+    };
+  };
+}
+
