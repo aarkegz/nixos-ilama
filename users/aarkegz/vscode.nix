@@ -19,6 +19,19 @@
       ## Nix
       jnoortheen.nix-ide
 
+      ## YAML
+      redhat.vscode-yaml
+
+      ## CSV
+      mechatroner.rainbow-csv
+
+      ## Marp
+      marp-team.marp-vscode
+
+      # File types
+      ## PDF
+      mathematic.vscode-pdf
+
       # Themes
       akamud.vscode-theme-onedark
 
