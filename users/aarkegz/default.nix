@@ -17,6 +17,7 @@
       kdePackages.kate
       kdePackages.partitionmanager
       vscode
+      deskflow
 
       # Let rustup handle rust toolchains.
       rustup

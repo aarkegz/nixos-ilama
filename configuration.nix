@@ -48,6 +48,11 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
+  networking.firewall.allowedTCPPorts = [
+    # Deskflow.
+    24800
+  ];
+
   # Set your time zone.
   time.timeZone = "Asia/Shanghai";
 
