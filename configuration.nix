@@ -142,6 +142,10 @@
     neovim
     wget
 
+    # Network tools.
+    dig
+    net-tools
+
     # Device utilities.
     pciutils
     usbutils
