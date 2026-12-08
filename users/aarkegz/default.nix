@@ -15,6 +15,7 @@
     shell = pkgs.zsh;
     packages = with pkgs; [
       kdePackages.kate
+      kdePackages.partitionmanager
       vscode
 
       # Let rustup handle rust toolchains.
