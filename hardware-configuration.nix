@@ -61,7 +61,7 @@
   };
 
   # Swap configuration.
-  swapDevices = [ 
+  swapDevices = [
     {
       device = "/dev/disk/by-uuid/fc655fcc-1247-4fa9-b780-4f1f88825a97";
       priority = 10;
