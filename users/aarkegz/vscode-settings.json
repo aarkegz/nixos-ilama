@@ -4,5 +4,6 @@
   "terminal.integrated.fontFamily": "'Maple Mono Normal NF CN', monospace",
   "terminal.integrated.fontSize": 13,
   "workbench.colorTheme": "Atom One Dark",
-  "git.confirmSync": false
+  "git.confirmSync": false,
+  "diffEditor.ignoreTrimWhitespace": false
 }
