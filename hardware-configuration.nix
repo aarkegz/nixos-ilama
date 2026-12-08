@@ -52,7 +52,21 @@
     ];
   };
 
-  swapDevices = [ ];
+  # ZRAM configuration.
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+    priority = 100;
+  };
+
+  # Swap configuration.
+  swapDevices = [ 
+    {
+      device = "/dev/disk/by-uuid/fc655fcc-1247-4fa9-b780-4f1f88825a97";
+      priority = 10;
+    }
+  ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

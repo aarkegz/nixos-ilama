@@ -48,14 +48,6 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  # ZRAM configuration.
-  zramSwap = {
-    enable = true;
-    algorithm = "zstd";
-    memoryPercent = 50;
-    priority = 100;
-  };
-
   # Set your time zone.
   time.timeZone = "Asia/Shanghai";
 
