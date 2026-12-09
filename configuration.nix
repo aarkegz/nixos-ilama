@@ -85,7 +85,13 @@
       waylandFrontend = true;
 
       addons = with pkgs; [
-        fcitx5-rime
+        (fcitx5-rime.override {
+          rimeDataPkgs = [
+            rime-data
+            rime-ice
+          ];
+        })
+
         fcitx5-gtk
       ];
     };

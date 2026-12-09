@@ -187,6 +187,11 @@
         icon = "google-chrome";
         categories = [ "Network" ];
       };
+
+      dataFile = {
+        "fcitx5/rime/default.custom.yaml".source = ./rime-default.custom.yaml;
+        "fcitx5/rime/rime_ice.custom.yaml".source = ./rime-ice.custom.yaml;
+      };
     };
   };
 }

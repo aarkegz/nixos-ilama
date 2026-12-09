@@ -1,0 +1,4 @@
+patch:
+  __include: rime_ice_suggestion:/
+  __patch:
+    "menu/page_size": 9
