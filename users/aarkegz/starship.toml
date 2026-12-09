@@ -1,0 +1,177 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# From https://github.com/aarkegz/gruvbox-hostname/blob/b0bf5dceed2aa5e26d859b514bc6b39b579607a8/gruvbox-low-contract.toml
+
+format = """
+[](color_tone_2)\
+$os\
+$hostname\
+[](fg:color_tone_2 bg:color_tone_1)\
+$username\
+[](fg:color_tone_1 bg:color_accent)\
+$directory\
+[](fg:color_accent bg:color_tone_3)\
+$git_branch\
+$git_status\
+[](fg:color_tone_3 bg:color_tone_4)\
+$c\
+$cpp\
+$rust\
+$golang\
+$nodejs\
+$bun\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+[](fg:color_tone_4 bg:color_bg_2)\
+$docker_context\
+$conda\
+$pixi\
+[](fg:color_bg_2 bg:color_bg_1)\
+$time\
+[ ](fg:color_bg_1)\
+$line_break$character"""
+
+palette = 'slate'
+
+[palettes.slate]
+color_fg = '#e8eaed'
+color_tint = '#b5bcc7'
+color_bg_1 = '#1e2124'
+color_bg_2 = '#2b2f33'
+color_tone_4 = '#404650'
+color_tone_3 = '#545c66'
+color_accent = '#8b93a1'
+color_tone_2 = '#6f7883'
+color_purple = '#9a8fb0'
+color_red = '#c08080'
+color_tone_1 = '#7d8794'
+
+[os]
+disabled = false
+style = "bg:color_tone_2 fg:color_fg"
+
+[os.symbols]
+NixOS = ''
+
+[username]
+show_always = true
+style_user = "bg:color_tone_1 fg:color_fg"
+style_root = "bg:color_tone_1 fg:color_fg"
+format = '[ $user ]($style)'
+
+[hostname]
+ssh_only = false
+ssh_symbol = '󰌘'
+style = "bg:color_tone_2 fg:color_fg"
+format = '[ $ssh_symbol $hostname ]($style)'
+
+[directory]
+style = "fg:color_fg bg:color_accent"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = "󰝚 "
+"Pictures" = " "
+"Developer" = "󰲋 "
+
+[git_branch]
+symbol = ""
+style = "bg:color_tone_3"
+format = '[[ $symbol $branch ](fg:color_fg bg:color_tone_3)]($style)'
+
+[git_status]
+style = "bg:color_tone_3"
+format = '[[($all_status$ahead_behind )](fg:color_fg bg:color_tone_3)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[bun]
+symbol = ""
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[c]
+symbol = " "
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[cpp]
+symbol = " "
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[rust]
+symbol = ""
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[golang]
+symbol = ""
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[php]
+symbol = ""
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[java]
+symbol = ""
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[kotlin]
+symbol = ""
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[haskell]
+symbol = ""
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[python]
+symbol = ""
+style = "bg:color_tone_4"
+format = '[[ $symbol( $version) ](fg:color_fg bg:color_tone_4)]($style)'
+
+[docker_context]
+symbol = ""
+style = "bg:color_bg_2"
+format = '[[ $symbol( $context) ](fg:color_tint bg:color_bg_2)]($style)'
+
+[conda]
+style = "bg:color_bg_2"
+format = '[[ $symbol( $environment) ](fg:color_tint bg:color_bg_2)]($style)'
+
+[pixi]
+style = "bg:color_bg_2"
+format = '[[ $symbol( $version)( $environment) ](fg:color_fg bg:color_bg_2)]($style)'
+
+[time]
+disabled = false
+time_format = "%R"
+style = "bg:color_bg_1"
+format = '[[  $time ](fg:color_fg bg:color_bg_1)]($style)'
+
+[line_break]
+disabled = false
+
+[character]
+disabled = false
+success_symbol = '[](bold fg:color_accent)'
+error_symbol = '[](bold fg:color_red)'
+vimcmd_symbol = '[](bold fg:color_accent)'
+vimcmd_replace_one_symbol = '[](bold fg:color_purple)'
+vimcmd_replace_symbol = '[](bold fg:color_purple)'
+vimcmd_visual_symbol = '[](bold fg:color_tone_1)'

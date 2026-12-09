@@ -61,8 +61,6 @@
         list = "sudo nixos-rebuild list-generations";
         gc = "sudo nix-collect-garbage -d";
       };
-
-      initContent = ''export PS1="[%n@%m %1~]%(#.#.$) "; setopt prompt_sp'';
     };
 
     programs.neovim = {
@@ -144,6 +142,11 @@
       marketplace = pkgs.nix-vscode-extensions.vscode-marketplace;
     };
 
+    programs.starship = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+
     # XDG overrides.
     xdg = {
       userDirs =
@@ -186,6 +189,10 @@
         terminal = false;
         icon = "google-chrome";
         categories = [ "Network" ];
+      };
+
+      configFile = {
+        "starship.toml".source = ./starship.toml;
       };
 
       dataFile = {
