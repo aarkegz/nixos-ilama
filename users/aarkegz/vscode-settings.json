@@ -1,9 +1,45 @@
 {
+  // Theme settings
+  "workbench.colorTheme": "Atom One Dark",
+  // Font settings
   "editor.fontFamily": "'Maple Mono Normal NF CN', monospace",
   "editor.fontSize": 13,
   "terminal.integrated.fontFamily": "'Maple Mono Normal NF CN', monospace",
   "terminal.integrated.fontSize": 13,
-  "workbench.colorTheme": "Atom One Dark",
+  // Editor display settings
+  "editor.rulers": [80, 100, 120, 140],
+  "editor.wrappingStrategy": "advanced",
+  // Editor performance settings
+  "editor.largeFileOptimizations": false,
+  "workbench.editorLargeFileConfirmation": 32,
+  // Editor indentation settings
+  "editor.insertSpaces": true,
+  "editor.tabSize": 4,
+  "editor.detectIndentation": true,
+  // Git plugin settings
+  "diffEditor.ignoreTrimWhitespace": false,
   "git.confirmSync": false,
-  "diffEditor.ignoreTrimWhitespace": false
+  // Terminal settings
+  "terminal.integrated.suggest.enabled": false,
+  // File-type specific settings
+  "[nix]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
+  },
+  "[json]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
+  },
+  "[jsonc]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
+  },
+  "[yaml]": {
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
+  },
+  "[makefile]": {
+    "editor.insertSpaces": false,
+    "editor.tabSize": 4
+  }
 }
