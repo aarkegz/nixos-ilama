@@ -148,6 +148,11 @@
       enableZshIntegration = true;
     };
 
+    programs.libreoffice = {
+      enable = true;
+      package = pkgs.libreoffice-qt;
+    };
+
     # XDG overrides.
     xdg = {
       userDirs =
