@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   users.users.aarkegz = {
@@ -155,6 +160,7 @@
 
     # XDG overrides.
     xdg = {
+      # Use English names for the default folders.
       userDirs =
         let
           homeDir = config.home.homeDirectory;
@@ -204,6 +210,86 @@
       dataFile = {
         "fcitx5/rime/default.custom.yaml".source = ./rime-default.custom.yaml;
         "fcitx5/rime/rime_ice.custom.yaml".source = ./rime-ice.custom.yaml;
+
+        # Fix the issue of wrong locations of the default folders in KDE Dolphin.
+        "user-places.xbel".force = true;
+        "user-places.xbel".text =
+          let
+            homeDir = config.home.homeDirectory;
+            customPlaces = [
+              {
+                name = "桌面";
+                path = "${homeDir}/Desktop";
+                icon = "folder-desktop";
+              }
+              {
+                name = "文档";
+                path = "${homeDir}/Documents";
+                icon = "folder-documents";
+              }
+              {
+                name = "下载";
+                path = "${homeDir}/Downloads";
+                icon = "folder-download";
+              }
+              {
+                name = "音乐";
+                path = "${homeDir}/Music";
+                icon = "folder-music";
+              }
+              {
+                name = "图片";
+                path = "${homeDir}/Pictures";
+                icon = "folder-pictures";
+              }
+              {
+                name = "视频";
+                path = "${homeDir}/Videos";
+                icon = "folder-videos";
+              }
+              {
+                name = "模板";
+                path = "${homeDir}/Templates";
+                icon = "folder-templates";
+              }
+              {
+                name = "公共";
+                path = "${homeDir}/Public";
+                icon = "folder-public";
+              }
+            ];
+
+            mkXbelEntry = p: ''
+              <bookmark href="file://${p.path}">
+                <title>${p.name}</title>
+                <info>
+                  <metadata owner="http://freedesktop.org">
+                    <bookmark:icon name="${p.icon}"/>
+                  </metadata>
+                </info>
+              </bookmark>
+            '';
+          in
+          ''
+            <?xml version="1.0" encoding="UTF-8"?>
+            <xbel
+              xmlns:bookmark="http://www.freedesktop.org/standards/desktop-bookmarks"
+              xmlns:kdeconnect="http://www.kde.org"
+              xmlns:mime="http://www.freedesktop.org/standards/shared-mime-info">
+              ${lib.concatMapStrings mkXbelEntry customPlaces}
+              <bookmark href="trash:/">
+                <title>Trash</title>
+                <info>
+                  <metadata owner="http://freedesktop.org">
+                    <bookmark:icon name="user-trash"/>
+                  </metadata>
+                  <metadata owner="http://www.kde.org">
+                    <isSystemItem>true</isSystemItem>
+                  </metadata>
+                </info>
+              </bookmark>
+            </xbel>
+          '';
       };
     };
   };
