@@ -177,7 +177,7 @@
       desktopEntries.google-chrome-english = {
         name = "Google Chrome (English)";
         exec =
-          "${pkgs.coreutils}/bin/env"
+          "env"
           + " LC_ALL=en_US.UTF-8"
           + " LANG=en_US.UTF-8"
           + " LC_ADDRESS=en_US.UTF-8"
