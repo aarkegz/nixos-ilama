@@ -15,7 +15,6 @@
     shell = pkgs.zsh;
     packages = with pkgs; [
       kdePackages.kate
-      kdePackages.partitionmanager
       kdePackages.krdc
       kdePackages.spectacle
       vscode
