@@ -20,6 +20,7 @@
     shell = pkgs.zsh;
     packages = with pkgs; [
       kdePackages.kate
+      kdePackages.kleopatra
       kdePackages.krdc
       kdePackages.spectacle
       vscode
@@ -142,6 +143,16 @@
       enable = true;
       package = pkgs.libreoffice-qt;
     };
+
+    programs.gpg.enable = true;
+
+    services.gpg-agent = {
+      enable = true;
+
+      enableSshSupport = true;
+      pinentry.package = pkgs.pinentry-qt;
+    };
+
 
     # XDG overrides.
     xdg = {
