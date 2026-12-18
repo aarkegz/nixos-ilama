@@ -79,22 +79,7 @@
       initLua = builtins.readFile ./neovim.lua;
     };
 
-    programs.tmux = {
-      enable = true;
-
-      mouse = true;
-      terminal = "screen-256color";
-      extraConfig = ''
-        # True color support (Tc)
-        set -as terminal-features ",xterm-256color:RGB"
-
-        # Ensure clipboard works across different environments
-        set -s set-clipboard on
-
-        # Handle OSC 52 pastes
-        set -ag terminal-overrides ",xterm-256color:Ms=\\E]52;c;%p2%s\\7"
-      '';
-    };
+    programs.zellij.enable = true;
 
     programs.fastfetch.enable = true;
 
