@@ -93,9 +93,12 @@
         user = {
           name = "aarkegz";
           email = "aarkegz@gmail.com";
+          signingkey = "AF4DD781E985449F";
         };
 
         core.autocrlf = "input";
+
+        commit.gpgsign = true;
       };
     };
 
@@ -150,9 +153,15 @@
       enable = true;
 
       enableSshSupport = true;
-      pinentry.package = pkgs.pinentry-qt;
-    };
+      enableZshIntegration = true;
 
+      pinentry.package = pkgs.pinentry-qt;
+
+      # Long-lived cache for GPG keys to avoid frequent password prompts when
+      # signing commits.
+      defaultCacheTtl = 604800; # 7 days
+      maxCacheTtl = 2592000; # 30 days
+    };
 
     # XDG overrides.
     xdg = {
